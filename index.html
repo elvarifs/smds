@@ -123,6 +123,26 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
 @media(min-width:900px){main{padding-bottom:40px}.shell{display:grid;grid-template-columns:210px 1fr;max-width:1180px;margin:0 auto;gap:6px}
 #nav{position:sticky;top:70px;align-self:start;flex-direction:column;border:1px solid var(--line);border-radius:16px;margin:18px 0 0 14px;padding:8px;gap:2px}
 #nav button{grid-auto-flow:column;justify-content:start;font-size:14px;gap:10px;padding:11px 12px;border-radius:10px}#nav button.on{background:var(--mist)}#nav button.on::before{display:none}#nav em{left:auto;right:10px;top:12px}.chat{height:calc(100vh - 160px)}}
+
+/* ---------- chat gaya WhatsApp ---------- */
+.wa{display:flex;flex-direction:column;height:calc(100dvh - 118px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin:-18px -14px calc(-84px - env(safe-area-inset-bottom,0px));overflow:hidden;background:#e7efe3}
+.wh{background:var(--indigo);color:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px;flex:none}
+.av{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;flex:none}
+.bk{border:0;background:none;color:#fff;font-size:30px;line-height:1;padding:0 6px 4px;cursor:pointer}
+.wm{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background-color:#e3ede0;background-image:radial-gradient(#0a2b2012 1.3px,transparent 1.4px);background-size:20px 20px;overscroll-behavior:contain}
+.b{max-width:82%;padding:6px 9px 4px 10px;border-radius:0 9px 9px 9px;background:#fff;box-shadow:0 1px 1px #0002;align-self:flex-start;position:relative;font-size:15px;line-height:1.35;word-wrap:break-word;white-space:pre-wrap;margin-left:6px}
+.b::before{content:"";position:absolute;top:0;left:-6px;border:6px solid transparent;border-top-color:#fff;border-right-color:#fff}
+.b.me{align-self:flex-end;background:#d9fdd3;border-radius:9px 0 9px 9px;margin:0 6px 0 0}
+.b.me::before{left:auto;right:-6px;border-top-color:#d9fdd3;border-left-color:#d9fdd3;border-right-color:transparent}
+.b i{float:right;margin:7px 0 0 12px;font-size:10.5px;color:#667781;font-style:normal;line-height:1}.b i b{color:#8696a0;font-weight:400}
+.b .n{display:block;font-weight:700;font-size:12.5px;color:var(--indigo)}
+.ds{align-self:center;background:#fff;color:#54656f;font-size:12px;padding:3px 11px;border-radius:8px;box-shadow:0 1px 1px #0002;margin:8px 0 4px}
+.wf{display:flex;gap:8px;padding:8px;background:#f0f2f5;align-items:flex-end;flex:none}
+.wf textarea{flex:1;border:0;border-radius:22px;padding:11px 15px;min-height:44px;max-height:110px;resize:none;background:#fff;line-height:1.3;box-shadow:none}
+.wf button{width:44px;height:44px;border-radius:50%;border:0;background:var(--indigo);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.cl{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff}.cl:active{background:var(--mist)}
+@media(max-width:899px){input,select,textarea{font-size:16px}}
+@media(min-width:900px){.wa{height:calc(100vh - 130px);margin:0;border-radius:14px;border:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -203,9 +223,12 @@ function toast(m, e) { document.getElementById('toast')?.remove(); const t = doc
 let B = 0; const busy = n => { B += n; $('#ld').classList.toggle('on', B > 0); };
 async function api(a, d = {}, quiet) {
   if (API.startsWith('PASTE')) throw Error('URL Apps Script belum diisi di index.html.');
+  if (!/\/exec\s*$/.test(API)) throw Error('URL Web App harus berakhir dengan /exec, bukan /dev atau URL editor.');
   if (!quiet) busy(1);
   try {
-    let r; try { r = await (await fetch(API, {method: 'POST', body: JSON.stringify({a, t: S.t, ...d})})).json(); } catch (e) { throw Error('Tidak dapat terhubung ke server.'); }
+    let res, r;
+    try { res = await fetch(API.trim(), {method: 'POST', body: JSON.stringify({a, t: S.t, ...d})}); } catch (e) { throw Error('Tidak dapat terhubung ke server. Periksa internet dan URL Web App (harus berakhir /exec dan akses "Anyone").'); }
+    try { r = await res.json(); } catch (e) { throw Error('Server membalas bukan data. Pastikan deploy Web App memakai Execute as "Me", akses "Anyone", dan sudah New version.'); }
     if (!r.ok) { if (/Sesi berakhir/.test(r.msg)) logout(); throw Error(r.msg); }
     return r;
   } finally { if (!quiet) busy(-1); }
@@ -258,6 +281,8 @@ function go(p) {
   $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.p));
   $('#main').innerHTML = '<div id="tab"></div>'; scrollTo(0, 0); PG[p]();
 }
+const TK = {mn1: 'tglMn1', kamus: 'tglKamus', anki: 'tglAnki', kaiwa: 'tglKaiwa'};
+const dt = t => t ? ` <span class="hint">· ${tgl(t)}</span>` : '';
 const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
 const lockNote = `<div class="hint" style="margin-top:10px">Data sudah terkunci. Untuk perubahan, hubungi staff lewat menu Chat.</div>`;
 
@@ -275,12 +300,12 @@ function pHome() {
 }
 function pSeragam() {
   const d = ME, ky = BK.map(b => `<span class="pill ${d[b[0]] == 'Sudah' ? 'ok' : 'wait'}">${b[1]} ${d[b[0]] == 'Sudah' ? '✓' : '-'}</span>`).join(' ');
-  $('#tab').innerHTML = (d.ukKaos ? `<div class="card"><h2>Kaos dan buku</h2>${kv('Ukuran kaos', esc(d.ukKaos))}<div style="padding-top:10px;display:flex;gap:6px;flex-wrap:wrap">${ky}</div>${lockNote}</div>`
+  $('#tab').innerHTML = (d.ukKaos ? `<div class="card"><h2>Kaos dan buku</h2>${kv('Ukuran kaos', esc(d.ukKaos) + dt(d.tglKaos))}${BK.map(b => kv(b[1], d[b[0]] == 'Sudah' ? 'Sudah' + dt(d[TK[b[0]]]) : 'Belum')).join('')}${lockNote}</div>`
     : `<form class="card" id="fK"><h2>Kaos dan buku</h2><div class="hint">Isi satu kali. Setelah disimpan, hanya staff atau admin yang bisa mengubah.</div>
     <label>Ukuran kaos</label><select name="ukKaos" required>${sel('', 'Pilih ukuran')}</select><label>Buku yang sudah diterima</label>
     <div class="chk">${BK.map(b => `<label><input type="checkbox" name="${b[0]}">${b[1]}</label>`).join('')}</div><button class="btn full">Simpan</button></form>`)
   + (!d.jadwal ? `<div class="card"><h2>Jaket</h2><div class="lock" style="margin-top:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><div>Form jaket terbuka setelah jadwal keberangkatan Anda ditetapkan.</div></div></div>`
-    : d.ukJaket ? `<div class="card"><h2>Jaket</h2>${kv('Jadwal terbang', tgl(d.jadwal))}${kv('Ukuran jaket', esc(d.ukJaket))}${kv('Status', d.jaketDiambil == 'Sudah' ? 'Sudah diterima' : 'Belum diterima')}${lockNote}</div>`
+    : d.ukJaket ? `<div class="card"><h2>Jaket</h2>${kv('Jadwal terbang', tgl(d.jadwal))}${kv('Ukuran jaket', esc(d.ukJaket))}${kv('Status', d.jaketDiambil == 'Sudah' ? 'Sudah diterima' + dt(d.tglJaket) : 'Belum diterima')}${lockNote}</div>`
     : `<form class="card" id="fJ"><h2>Jaket</h2><div class="hint">Jadwal keberangkatan: <b>${tgl(d.jadwal)}</b>. Isi satu kali.</div><label>Ukuran jaket</label><select name="ukJaket" required>${sel('', 'Pilih ukuran')}</select><button class="btn full amber">Simpan ukuran jaket</button></form>`);
   const sv = (f, act, fn) => { if (!f) return; f.onsubmit = e => { e.preventDefault(); if (!confirm('Data tidak bisa diubah sendiri setelah disimpan. Simpan sekarang?')) return; run(f.querySelector('.btn'), async () => { const r = await api(act, fn(fd(f))); ME = r.data; toast('Tersimpan'); pSeragam(); }); }; };
   sv($('#fK'), 'saveSiswa', v => ({ukKaos: v.ukKaos, ...Object.fromEntries(BK.map(b => [b[0], v[b[0]] ? 'Sudah' : 'Belum']))}));
@@ -309,27 +334,41 @@ function pAkun() {
   $('#fP').onsubmit = e => { e.preventDefault(); const f = e.target, v = fd(f); if (v.pw != v.pw2) return toast('Kata sandi baru tidak sama', 1); run(f.querySelector('.btn'), async () => { await api('changePass', {old: v.old, pw: v.pw}); f.reset(); toast('Kata sandi diubah'); }); };
 }
 
-/* ---------- CHAT ---------- */
-function pChat() { S.role == 'siswa' ? thread(S.username, 'Staff dan Admin Yonasindo') : chatList(); }
-async function chatList() {
-  const r = await api('chatList').catch(e => (toast(e.message, 1), {data: []}));
-  $('#tab').innerHTML = `<div class="card"><h2>Pesan dari siswa</h2></div>` + (r.data.length ? `<div class="list" style="grid-template-columns:1fr">${r.data.map(c => `<div class="item" data-u="${esc(c.u)}" data-n="${esc(c.nama)}"><div class="top"><b>${esc(c.nama)}</b><span class="hint">${esc(c.waktu)}</span></div><div class="hint">${esc(c.pesan.slice(0, 80))}</div></div>`).join('')}</div>` : '<div class="empty">Belum ada pesan masuk.</div>');
-  $('#tab').querySelectorAll('.item').forEach(i => i.onclick = () => thread(i.dataset.u, i.dataset.n));
+/* ---------- CHAT (gaya WhatsApp) ---------- */
+const ini = n => (String(n).trim()[0] || '?').toUpperCase(), hm = w => String(w).slice(11, 16);
+const ymd = d => d.toLocaleDateString('sv-SE');
+const dayLabel = d => d == ymd(new Date()) ? 'Hari ini' : d == ymd(new Date(Date.now() - 864e5)) ? 'Kemarin' : tgl(d);
+const nowStr = () => { const t = new Date(), p = n => String(n).padStart(2, '0'); return `${ymd(t)} ${p(t.getHours())}:${p(t.getMinutes())}`; };
+function pChat() { S.role == 'siswa' ? thread(S.username, 'Staff dan Admin Yonasindo', 'Biasanya dibalas pada jam kerja') : chatList(); }
+let LH = '';
+async function chatList(quiet) {
+  let r; try { r = await api('chatList', {}, quiet); } catch (e) { if (!quiet) toast(e.message, 1); return; }
+  if (CUR != 'chat') return; const h = JSON.stringify(r.data); if (quiet && h == LH) return; LH = h;
+  $('#tab').innerHTML = `<div class="card" style="padding:0;overflow:hidden"><div class="wh"><b style="font-size:17px">Pesan siswa</b></div>${r.data.length ? r.data.map(c => `<div class="cl" data-u="${esc(c.u)}" data-n="${esc(c.nama)}"><div class="av">${esc(ini(c.nama))}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(c.nama)}</b><span class="hint">${c.waktu.slice(0, 10) == ymd(new Date()) ? hm(c.waktu) : tgl(c.waktu.slice(0, 10))}</span></div><div class="hint" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.pesan)}</div></div></div>`).join('') : '<div class="empty">Belum ada pesan masuk.</div>'}</div>`;
+  $('#tab').querySelectorAll('.cl').forEach(i => i.onclick = () => thread(i.dataset.u, i.dataset.n, 'Siswa'));
+  clearInterval(chatT); chatT = setInterval(() => { if (!document.hidden) chatList(1); }, 5000);
 }
-function thread(u, title) {
-  $('#tab').innerHTML = `<div class="chat"><div class="card" style="margin:0 0 8px;padding:12px 14px;display:flex;gap:10px;align-items:center">${S.role != 'siswa' ? '<button class="btn ghost sm" id="bk">Kembali</button>' : ''}<b>${esc(title)}</b></div><div class="msgs" id="ms"><div class="empty">Memuat…</div></div>
-  <form class="cin" id="fc"><input name="m" maxlength="500" placeholder="Tulis pesan…" autocomplete="off" required><button class="btn">Kirim</button></form></div>`;
-  if ($('#bk')) $('#bk').onclick = () => { clearInterval(chatT); chatList(); };
-  let last = '';
-  const load = async () => { try { const r = await api('chatGet', {to: u}, 1), h = r.data.map(x => x.id).join(), ms = $('#ms'); if (h == last || !ms) return; last = h;
-    const bot = ms.scrollTop + ms.clientHeight >= ms.scrollHeight - 50 || !ms.dataset.i; ms.dataset.i = 1;
-    ms.innerHTML = r.data.length ? r.data.map(x => `<div class="m ${x.sender == S.username ? 'me' : ''}">${x.sender != S.username ? `<b style="font-size:12px">${esc(x.nama)}${x.role != 'siswa' ? ' (' + ROLE[x.role] + ')' : ''}</b><br>` : ''}${esc(x.pesan)}<small>${esc(x.waktu)}</small></div>`).join('') : '<div class="empty">Belum ada pesan. Tulis pesan pertama Anda.</div>';
-    if (bot) ms.scrollTop = ms.scrollHeight; } catch (e) {} };
-  load(); clearInterval(chatT); chatT = setInterval(() => { if (!document.hidden) load(); }, 6000);
-  $('#fc').onsubmit = async e => { e.preventDefault(); const f = e.target, m = f.m.value.trim(), b = f.querySelector('.btn'); if (!m || b.disabled) return; b.disabled = true;
-    try { await api('chatSend', {to: u, msg: m}, 1); f.m.value = ''; last = ''; await load(); } catch (x) { toast(x.message, 1); } b.disabled = false; f.m.focus(); };
+function thread(u, title, sub) {
+  $('#tab').innerHTML = `<div class="wa"><div class="wh">${S.role != 'siswa' ? '<button class="bk" id="bk">‹</button>' : ''}<div class="av">${esc(ini(title))}</div><div><b>${esc(title)}</b><div style="font-size:12px;opacity:.8">${esc(sub || '')}</div></div></div><div class="wm" id="ms"></div>
+  <form class="wf" id="fc"><textarea name="m" rows="1" maxlength="500" placeholder="Ketik pesan"></textarea><button aria-label="Kirim"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l11 2-11 2z"/></svg></button></form></div>`;
+  let srv = [], pend = [], last = null;
+  const draw = () => { const ms = $('#ms'); if (!ms || CUR != 'chat') return; const all = [...srv, ...pend], h = all.map(x => x.id).join(); if (h == last) return; last = h;
+    const bot = !ms.dataset.i || ms.scrollTop + ms.clientHeight >= ms.scrollHeight - 60; ms.dataset.i = 1; let day = '';
+    ms.innerHTML = all.length ? all.map(x => { const d = x.waktu.slice(0, 10), sep = d != day ? `<div class="ds">${dayLabel(d)}</div>` : ''; day = d; const me = x.sender == S.username;
+      return sep + `<div class="b ${me ? 'me' : ''}">${!me && S.role == 'siswa' ? `<span class="n">${esc(x.nama)} (${x.role == 'admin' ? 'Admin' : 'Staff'})</span>` : ''}${esc(x.pesan)}<i>${hm(x.waktu)}${me ? ` <b>${x.pend ? '🕓' : '✓'}</b>` : ''}</i></div>`; }).join('') : '<div class="ds">Belum ada pesan. Sapa staff di sini.</div>';
+    if (bot) ms.scrollTop = ms.scrollHeight; };
+  const load = async () => { try { srv = (await api('chatGet', {to: u}, 1)).data; draw(); } catch (e) {} };
+  const ta = $('#fc').m;
+  const send = async () => { const m = ta.value.trim(); if (!m) return; ta.value = ''; ta.style.height = ''; ta.focus();
+    const tmp = {id: 't' + Date.now(), sender: S.username, nama: S.nama, role: S.role, pesan: m, waktu: nowStr(), pend: 1}; pend.push(tmp); draw();
+    try { srv = (await api('chatSend', {to: u, msg: m}, 1)).data; } catch (x) { toast(x.message, 1); ta.value = m; }
+    pend = pend.filter(p => p !== tmp); last = null; draw(); };
+  $('#fc').onsubmit = e => { e.preventDefault(); send(); };
+  ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 110) + 'px'; };
+  ta.onkeydown = e => { if (e.key == 'Enter' && !e.shiftKey && innerWidth >= 900) { e.preventDefault(); send(); } };
+  if ($('#bk')) $('#bk').onclick = () => { clearInterval(chatT); LH = ''; chatList(); };
+  load(); clearInterval(chatT); chatT = setInterval(() => { if (!document.hidden) load(); }, 4000);
 }
-
 const bukuN = d => BK.filter(b => d[b[0]] == 'Sudah').length;
 function tData() {
   const n = DATA.length;
@@ -355,6 +394,7 @@ function editRow(d) {
   modal(`<form id="fE"><h2>${esc(d.nama)}</h2><div class="hint">${esc(d.lpk)} · ${esc(d.username)}</div>
     <label>Ukuran kaos</label><select name="ukKaos">${sel(d.ukKaos, 'Belum diisi')}</select>
     <label>Buku</label><div class="chk">${BK.map(b => `<label><input type="checkbox" name="${b[0]}" ${d[b[0]] == 'Sudah' ? 'checked' : ''}>${b[1]}</label>`).join('')}</div>
+    <div class="hint" style="margin-top:10px">Tanggal tercatat otomatis: ${[['Kaos', d.tglKaos], ...BK.map(b => [b[1], d[TK[b[0]]]]), ['Jaket', d.tglJaket]].filter(x => x[1]).map(x => x[0] + ' ' + tgl(x[1])).join(' · ') || 'belum ada'}</div>
     <label>Jadwal keberangkatan</label><input type="date" name="jadwal" value="${esc(d.jadwal)}"><div class="hint">Mengisi tanggal ini membuka form jaket bagi siswa.</div>
     <label>Ukuran jaket</label><select name="ukJaket">${sel(d.ukJaket, 'Belum diisi')}</select>
     <div class="chk"><label style="grid-column:1/-1"><input type="checkbox" name="jaketDiambil" ${d.jaketDiambil == 'Sudah' ? 'checked' : ''}>Jaket sudah diserahkan</label></div>
