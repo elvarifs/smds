@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a2b20">
-<title>SMDS LPK YONASINDO</title>
+<title>SMDTS LPK YONASINDO</title>
 <link rel="icon" id="fav">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -143,6 +143,22 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
 .cl{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff}.cl:active{background:var(--mist)}
 @media(max-width:899px){input,select,textarea{font-size:16px}}
 @media(min-width:900px){.wa{height:calc(100vh - 130px);margin:0;border-radius:14px;border:1px solid var(--line)}}
+
+/* ---------- v5: dashboard, stok, laporan ---------- */
+.g2{display:grid;gap:14px}.g2 .card{margin:0}@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}}
+.donut{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut::after{content:attr(data-p);width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 24px 'Bricolage Grotesque'}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cb{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:12px}.cb>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--mut)}
+.stk{width:100%;max-width:34px;display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden;min-height:2px;transition:height .5s}
+.hb{margin-top:10px}.hb div{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.mb{display:flex;gap:6px;align-items:flex-end;height:96px;margin-top:10px}.mc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10.5px;color:var(--mut);gap:3px}
+.mc b{font-size:11px;color:var(--ink)}.mc b.lo{color:var(--red)}.mbar{width:100%;max-width:26px;flex:1;display:flex;align-items:flex-end;background:var(--mist);border-radius:5px;overflow:hidden}.mbar i{display:block;width:100%;background:var(--indigo)}.mbar i.lo{background:var(--red)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}.sk{margin:0;border:1.5px solid var(--line);border-radius:10px;padding:8px;text-align:center}.sk span{display:block;font-weight:700;font-size:13px}.sk input{text-align:center;padding:7px 4px;margin-top:4px}.sk.lo{border-color:var(--red);background:#fdeceb}
+.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th,.tb td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}.tb th{background:var(--mist)}
+.rph{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--indigo);padding-bottom:10px;margin-bottom:12px}.rph img{height:54px}
+@media(max-width:899px){#nav{overflow-x:auto}#nav button{flex:1 0 auto;min-width:70px}}
+@media print{header,#nav,.noprint,.foot,#ld,#toast{display:none!important}body{background:#fff}.shell{display:block!important;max-width:none!important}main{padding:0!important}.card{border:0!important;padding:0!important}@page{margin:14mm}}
 </style>
 </head>
 <body>
@@ -152,8 +168,8 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
   <div class="bg"><div class="ring"><i class="orb"></i></div><div class="ring"><i class="orb"></i></div><div class="ring"></div></div>
   <div class="hero">
     <div class="brand"><img src="" alt="Logo Yonasindo">LPK YONASINDO</div>
-    <h1>SMDS<span>Sistem Monitoring Distribusi Seragam</span></h1>
-    <p>Catat kaos, jaket, dan buku pelajaran setiap siswa dengan rapi, dari hari pertama sampai keberangkatan.</p>
+    <h1>SMDTS<span>Sistem Manajemen Digital Terpadu Siswa</span></h1>
+    <p>Kelola seragam, buku, stok, dan laporan distribusi siswa LPK Yonasindo dalam satu aplikasi.</p>
     <div class="items">
       <div class="it"><svg viewBox="0 0 48 48"><path d="M16 8l-10 7 5 7 5-3v22h16V19l5 3 5-7-10-7c-1 4-4 6-8 6s-7-2-8-6z"/></svg>Kaos</div>
       <div class="it"><svg viewBox="0 0 48 48"><path d="M17 7l-11 8v22l8 3V19M31 7l11 8v22l-8 3V19M17 7c1 4 4 6 7 6s6-2 7-6M24 13v28M14 19l10-6 10 6"/></svg>Jaket</div>
@@ -192,14 +208,14 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
       <div style="text-align:center"><button type="button" class="link" id="toLogin">Kembali ke halaman masuk</button></div>
     </form>
   </div>
-  <div class="foot">SMDS ini dibuat oleh <b>IT Yonasindo</b> untuk digunakan oleh <b>Neng Sherly</b>.</div>
+  <div class="foot">SMDTS ini dibuat oleh <b>IT Yonasindo</b>.</div>
 </section>
 
 <!-- ============ APP ============ -->
 <section id="app" class="hide">
   <header><img class="logo" src="" alt="Logo Yonasindo"><div><b id="hName"></b><small id="hRole"></small></div><button class="btn sm ghost" style="color:#fff;border-color:#ffffff40" id="out">Keluar</button></header>
   <div class="shell"><nav id="nav"></nav><main id="main"><div id="tab"></div></main></div>
-  <div class="foot in" style="padding:0 14px 90px">SMDS ini dibuat oleh <b>IT Yonasindo</b> untuk digunakan oleh <b>Neng Sherly</b>.</div>
+  <div class="foot in" style="padding:0 14px 90px">SMDTS ini dibuat oleh <b>IT Yonasindo</b>.</div>
 </section>
 <div id="modalRoot"></div>
 <div id="ld"><div class="spin"><img src="" alt=""></div><div>Memproses, mohon tunggu<small>Jangan tutup atau tekan tombol lagi</small></div></div>
@@ -256,24 +272,25 @@ $('#out').onclick = logout;
 
 
 const ICO = {home:'M3 11l9-8 9 8M5 10v10h14V10',box:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',chat:'M4 5h16v11H9l-5 4z',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',key:'M14 10a5 5 0 11-3 4.5L3 21v-3h3v-3h3l2-2',users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 4a3.5 3.5 0 010 7M18 15c2.5.5 4 2.3 4 5'};
-const MENU = {siswa: [['home','Beranda','home'],['seragam','Seragam','box'],['nilai','Penilaian','star'],['chat','Chat','chat'],['akun','Akun','user']], staff: [['data','Siswa','list'],['nilai','Penilaian','star'],['chat','Chat','chat'],['reset','Reset','key']]};
+const MENU = {siswa: [['home','Beranda','home'],['seragam','Seragam','box'],['nilai','Penilaian','star'],['chat','Chat','chat'],['akun','Akun','user']], staff: [['dash','Dashboard','chart'],['data','Siswa','list'],['stok','Stok','box'],['laporan','Laporan','doc'],['chat','Chat','chat'],['nilai','Nilai','star'],['reset','Reset','key']]};
 MENU.admin = [...MENU.staff, ['users','Pengguna','users']];
+ICO.chart = 'M4 20V10M10 20V4M16 20v-7M22 20H2'; ICO.doc = 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6';
 const ASP = [['pengajar','Pengajar'],['fasilitas','Fasilitas & kelas'],['pelayanan','Pelayanan staff'],['materi','Materi & buku'],['seragam','Seragam & jaket']];
 const stars = v => '★'.repeat(Math.round(v)) + '☆'.repeat(5 - Math.round(v));
 let CUR = '', ME = {}, MYR = null, DATA = [], RESET = 0, Q = '', chatT = null;
-const PG = {home: pHome, seragam: pSeragam, nilai: () => S.role == 'siswa' ? nilaiSiswa() : nilaiStaff(), chat: pChat, akun: pAkun, data: tData, reset: tReset, users: tUsers};
+const PG = {dash: pDash, stok: pStok, laporan: pLaporan, home: pHome, seragam: pSeragam, nilai: () => S.role == 'siswa' ? nilaiSiswa() : nilaiStaff(), chat: pChat, akun: pAkun, data: tData, reset: tReset, users: tUsers};
 
 function enhancePw(r = document) { r.querySelectorAll('input[type=password]').forEach(i => { if (i.parentNode.classList.contains('pw')) return; const w = document.createElement('span'); w.className = 'pw'; i.before(w); w.append(i); const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.textContent = 'Lihat'; b.onclick = () => { const h = i.type == 'password'; i.type = h ? 'text' : 'password'; b.textContent = h ? 'Sembunyi' : 'Lihat'; }; w.append(b); }); }
 enhancePw();
 
-async function loadMe() { const r = await api('me'); ME = r.data; MYR = r.rate; }
+async function loadMe() { const r = await api('me'); ME = r.data; MYR = r.rate; STK = Object.fromEntries((r.stok || []).map(x => [x.k + '|' + x.u, x.n])); }
 async function loadList() { const r = await api('list'); DATA = r.data; RESET = r.reset; }
 async function refresh() { try { S.role == 'siswa' ? await loadMe() : await loadList(); go(CUR); } catch (e) { toast(e.message, 1); } }
 async function start() {
   if (!S.t) return;
   $('#auth').classList.add('hide'); $('#app').classList.remove('hide');
   $('#hName').textContent = S.nama; $('#hRole').textContent = ROLE[S.role];
-  try { S.role == 'siswa' ? await loadMe() : await loadList(); go(S.role == 'siswa' ? 'home' : 'data'); } catch (e) { toast(e.message, 1); }
+  try { S.role == 'siswa' ? await loadMe() : await loadList(); go(S.role == 'siswa' ? 'home' : 'dash'); } catch (e) { toast(e.message, 1); }
 }
 function go(p) {
   CUR = p; clearInterval(chatT);
@@ -281,6 +298,9 @@ function go(p) {
   $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.p));
   $('#main').innerHTML = '<div id="tab"></div>'; scrollTo(0, 0); PG[p]();
 }
+let STK = {};
+const av = (k, u) => (STK[k + '|' + u] || 0) > 0;
+const selS = (k, ph) => { const o = UK.filter(u => av(k, u)); return o.length ? `<option value="">${ph}</option>` + o.map(u => `<option>${u}</option>`).join('') : '<option value="">Stok sedang habis, hubungi staff</option>'; };
 const TK = {mn1: 'tglMn1', kamus: 'tglKamus', anki: 'tglAnki', kaiwa: 'tglKaiwa'};
 const dt = t => t ? ` <span class="hint">· ${tgl(t)}</span>` : '';
 const kv = (k, v) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`;
@@ -302,11 +322,11 @@ function pSeragam() {
   const d = ME, ky = BK.map(b => `<span class="pill ${d[b[0]] == 'Sudah' ? 'ok' : 'wait'}">${b[1]} ${d[b[0]] == 'Sudah' ? '✓' : '-'}</span>`).join(' ');
   $('#tab').innerHTML = (d.ukKaos ? `<div class="card"><h2>Kaos dan buku</h2>${kv('Ukuran kaos', esc(d.ukKaos) + dt(d.tglKaos))}${BK.map(b => kv(b[1], d[b[0]] == 'Sudah' ? 'Sudah' + dt(d[TK[b[0]]]) : 'Belum')).join('')}${lockNote}</div>`
     : `<form class="card" id="fK"><h2>Kaos dan buku</h2><div class="hint">Isi satu kali. Setelah disimpan, hanya staff atau admin yang bisa mengubah.</div>
-    <label>Ukuran kaos</label><select name="ukKaos" required>${sel('', 'Pilih ukuran')}</select><label>Buku yang sudah diterima</label>
-    <div class="chk">${BK.map(b => `<label><input type="checkbox" name="${b[0]}">${b[1]}</label>`).join('')}</div><button class="btn full">Simpan</button></form>`)
+    <label>Ukuran kaos</label><select name="ukKaos" required>${selS('kaos', 'Pilih ukuran')}</select><label>Buku yang sudah diterima</label>
+    <div class="chk">${BK.map(b => `<label style="${av('buku', b[1]) ? '' : 'opacity:.5'}"><input type="checkbox" name="${b[0]}" ${av('buku', b[1]) ? '' : 'disabled'}>${b[1]}${av('buku', b[1]) ? '' : ' (habis)'}</label>`).join('')}</div><button class="btn full">Simpan</button></form>`)
   + (!d.jadwal ? `<div class="card"><h2>Jaket</h2><div class="lock" style="margin-top:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><div>Form jaket terbuka setelah jadwal keberangkatan Anda ditetapkan.</div></div></div>`
     : d.ukJaket ? `<div class="card"><h2>Jaket</h2>${kv('Jadwal terbang', tgl(d.jadwal))}${kv('Ukuran jaket', esc(d.ukJaket))}${kv('Status', d.jaketDiambil == 'Sudah' ? 'Sudah diterima' + dt(d.tglJaket) : 'Belum diterima')}${lockNote}</div>`
-    : `<form class="card" id="fJ"><h2>Jaket</h2><div class="hint">Jadwal keberangkatan: <b>${tgl(d.jadwal)}</b>. Isi satu kali.</div><label>Ukuran jaket</label><select name="ukJaket" required>${sel('', 'Pilih ukuran')}</select><button class="btn full amber">Simpan ukuran jaket</button></form>`);
+    : `<form class="card" id="fJ"><h2>Jaket</h2><div class="hint">Jadwal keberangkatan: <b>${tgl(d.jadwal)}</b>. Isi satu kali.</div><label>Ukuran jaket</label><select name="ukJaket" required>${selS('jaket', 'Pilih ukuran')}</select><button class="btn full amber">Simpan ukuran jaket</button></form>`);
   const sv = (f, act, fn) => { if (!f) return; f.onsubmit = e => { e.preventDefault(); if (!confirm('Data tidak bisa diubah sendiri setelah disimpan. Simpan sekarang?')) return; run(f.querySelector('.btn'), async () => { const r = await api(act, fn(fd(f))); ME = r.data; toast('Tersimpan'); pSeragam(); }); }; };
   sv($('#fK'), 'saveSiswa', v => ({ukKaos: v.ukKaos, ...Object.fromEntries(BK.map(b => [b[0], v[b[0]] ? 'Sudah' : 'Belum']))}));
   sv($('#fJ'), 'saveJaket', v => ({ukJaket: v.ukJaket}));
@@ -369,6 +389,61 @@ function thread(u, title, sub) {
   if ($('#bk')) $('#bk').onclick = () => { clearInterval(chatT); LH = ''; chatList(); };
   load(); clearInterval(chatT); chatT = setInterval(() => { if (!document.hidden) load(); }, 4000);
 }
+
+/* ---------- DASHBOARD, STOK, LAPORAN ---------- */
+const MON = d => String(d).slice(0, 7);
+const bulan = m => new Date(m + '-01T00:00').toLocaleDateString('id-ID', {month: 'long', year: 'numeric'});
+function evs() {
+  const e = [];
+  DATA.forEach(d => {
+    if (d.tglKaos) e.push({t: d.tglKaos, n: d.nama, l: d.lpk, i: 'Kaos ' + d.ukKaos, c: 'kaos'});
+    BK.forEach(b => { const t = d[TK[b[0]]]; if (t && d[b[0]] == 'Sudah') e.push({t, n: d.nama, l: d.lpk, i: 'Buku ' + b[1], c: 'buku'}); });
+    if (d.tglJaket && d.jaketDiambil == 'Sudah') e.push({t: d.tglJaket, n: d.nama, l: d.lpk, i: 'Jaket ' + d.ukJaket, c: 'jaket'});
+  });
+  return e.sort((a, b) => a.t < b.t ? -1 : 1);
+}
+const COL = {kaos: '#1e7a4c', buku: '#f4c542', jaket: '#9be564'};
+const mini = a => { const mx = Math.max(1, ...a.map(x => x.n)); return `<div class="mb">${a.map(x => `<div class="mc"><b class="${x.n < 5 ? 'lo' : ''}">${x.n}</b><div class="mbar"><i class="${x.n < 5 ? 'lo' : ''}" style="height:${x.n / mx * 100}%"></i></div>${esc(x.u)}</div>`).join('')}</div>`; };
+async function pDash() {
+  const st = (await api('stok').catch(() => ({data: []}))).data, ev = evs(), n = DATA.length;
+  const lengkap = DATA.filter(d => d.ukKaos && bukuN(d) == 4).length, pct = n ? Math.round(lengkap / n * 100) : 0;
+  const ms = []; for (let i = 5; i >= 0; i--) { const x = new Date(); x.setDate(1); x.setMonth(x.getMonth() - i); ms.push(ymd(x).slice(0, 7)); }
+  const cnt = ms.map(m => ({m, kaos: ev.filter(e => e.c == 'kaos' && MON(e.t) == m).length, buku: ev.filter(e => e.c == 'buku' && MON(e.t) == m).length, jaket: ev.filter(e => e.c == 'jaket' && MON(e.t) == m).length}));
+  const mx = Math.max(1, ...cnt.map(c => c.kaos + c.buku + c.jaket));
+  const lp = {}; DATA.forEach(d => lp[d.lpk] = (lp[d.lpk] || 0) + 1);
+  const top = Object.entries(lp).sort((a, b) => b[1] - a[1]).slice(0, 5), tm = top.length ? top[0][1] : 1;
+  const low = st.filter(x => x.n < 5).length, g = k => st.filter(x => x.k == k);
+  $('#tab').innerHTML = `<div class="card"><h2>Dashboard</h2><div class="hint">Ringkasan distribusi seragam dan buku · ${tgl(new Date())}</div></div>
+  <div class="stats"><div class="stat"><b>${n}</b><span>Total siswa</span></div><div class="stat"><b>${DATA.filter(d => d.ukKaos).length}</b><span>Kaos tercatat</span></div><div class="stat"><b>${DATA.filter(d => d.jadwal).length}</b><span>Sudah berjadwal terbang</span></div><div class="stat" style="border-color:${low ? 'var(--red)' : 'var(--ok)'}"><b>${low}</b><span>Item stok menipis</span></div></div>
+  <div class="g2">
+  <div class="card"><h2>Kelengkapan siswa</h2><div class="hint">Kaos terisi dan 4 buku diterima</div><div style="display:flex;gap:18px;align-items:center;margin-top:12px"><div class="donut" data-p="${pct}%" style="background:conic-gradient(var(--indigo) 0 ${pct}%,var(--mist) ${pct}% 100%)"></div><div><b style="font-size:22px">${lengkap}</b> dari ${n} siswa<div class="hint">${n - lengkap} siswa masih ada yang belum lengkap</div></div></div></div>
+  <div class="card"><h2>Distribusi 6 bulan terakhir</h2><div class="cb">${cnt.map(c => { const t = c.kaos + c.buku + c.jaket; return `<div>${t || ''}<div class="stk" style="height:${t / mx * 100}%"><i style="flex:${c.jaket};background:${COL.jaket}"></i><i style="flex:${c.buku};background:${COL.buku}"></i><i style="flex:${c.kaos};background:${COL.kaos}"></i></div>${bulan(c.m).split(' ')[0].slice(0, 3)}</div>`; }).join('')}</div>
+  <div class="lg"><span><i style="background:${COL.kaos}"></i>Kaos</span><span><i style="background:${COL.buku}"></i>Buku</span><span><i style="background:${COL.jaket}"></i>Jaket</span></div></div>
+  <div class="card"><h2>Stok kaos</h2>${mini(g('kaos'))}</div><div class="card"><h2>Stok jaket</h2>${mini(g('jaket'))}</div>
+  <div class="card"><h2>Stok buku</h2>${mini(g('buku'))}<div class="hint" style="margin-top:8px">Angka merah berarti stok kurang dari 5.</div></div>
+  <div class="card"><h2>Siswa per LPK</h2>${top.length ? top.map(x => `<div class="hb"><div><span>${esc(x[0])}</span><b>${x[1]}</b></div><div class="bar"><i style="width:${x[1] / tm * 100}%"></i></div></div>`).join('') : '<div class="empty">Belum ada data.</div>'}</div></div>`;
+}
+async function pStok() {
+  const st = (await api('stok')).data, G = [['kaos', 'Kaos'], ['jaket', 'Jaket'], ['buku', 'Buku']];
+  $('#tab').innerHTML = `<form id="fS">${G.map(g => { const a = st.filter(x => x.k == g[0]); return `<div class="card"><h2>${g[1]}</h2><div class="hint">Total tersedia: <b>${a.reduce((s, x) => s + x.n, 0)}</b></div><div class="sgrid">${a.map(x => `<label class="sk ${x.n < 5 ? 'lo' : ''}"><span>${esc(x.u)}</span><input type="number" min="0" inputmode="numeric" value="${x.n}" data-k="${x.k}|${esc(x.u)}" data-o="${x.n}"></label>`).join('')}</div></div>`; }).join('')}
+  <div class="hint">Isi sesuai stok fisik lalu simpan. Stok berkurang otomatis saat siswa memilih ukuran atau buku, dan siswa hanya bisa memilih yang stoknya ada.</div><button class="btn full">Simpan stok</button></form>`;
+  $('#fS').onsubmit = e => { e.preventDefault(); const it = [...e.target.querySelectorAll('input')].filter(i => i.value !== '' && +i.value != +i.dataset.o).map(i => ({k: i.dataset.k, d: +i.value - +i.dataset.o}));
+    if (!it.length) return toast('Tidak ada perubahan'); run(e.target.querySelector('.btn'), async () => { await api('saveStok', {items: it}); toast('Stok disimpan'); pStok(); }); };
+}
+let LM = '';
+function pLaporan() {
+  const cur = ymd(new Date()).slice(0, 7); LM = LM || cur;
+  $('#tab').innerHTML = `<div class="card noprint"><h2>Laporan distribusi bulanan</h2><div class="row2"><div><label>Bulan</label><input type="month" id="mo" value="${LM}"></div><div style="align-self:end"><button class="btn full" id="pr" style="margin-top:0">Cetak / Simpan PDF</button></div></div><div class="hint">Pada jendela cetak, pilih "Save as PDF" sebagai printer.</div></div><div class="card" id="rp"></div>`;
+  const draw = () => {
+    const m = $('#mo').value || cur; LM = m; const e = evs().filter(x => MON(x.t) == m), c = k => e.filter(x => x.i.startsWith(k)).length;
+    $('#rp').innerHTML = `<div class="rph"><img src="${LOGO}" alt=""><div><h2 style="margin:0">Laporan Distribusi Seragam dan Buku</h2><div>LPK Yonasindo · Periode ${bulan(m)}</div></div></div>
+    <div class="stats"><div class="stat"><b>${c('Kaos')}</b><span>Kaos</span></div><div class="stat"><b>${c('Jaket')}</b><span>Jaket</span></div><div class="stat"><b>${c('Buku')}</b><span>Buku (semua judul)</span></div><div class="stat"><b>${e.length}</b><span>Total distribusi</span></div></div>
+    <div style="font-size:13px;margin-bottom:8px">${BK.map(b => `${b[1]}: <b>${c('Buku ' + b[1])}</b>`).join(' · ')}</div>
+    <div style="overflow-x:auto"><table class="tb"><tr><th>No</th><th>Tanggal</th><th>Nama siswa</th><th>Asal LPK</th><th>Barang</th></tr>${e.length ? e.map((x, i) => `<tr><td>${i + 1}</td><td>${tgl(x.t)}</td><td>${esc(x.n)}</td><td>${esc(x.l)}</td><td>${esc(x.i)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--mut)">Tidak ada distribusi pada bulan ini.</td></tr>'}</table></div>
+    <div class="hint" style="margin-top:14px">Dicetak ${tgl(new Date())} oleh ${esc(S.nama)} (${ROLE[S.role]}) · SMDTS LPK Yonasindo</div>`;
+  };
+  $('#mo').onchange = draw; $('#pr').onclick = () => print(); draw();
+}
 const bukuN = d => BK.filter(b => d[b[0]] == 'Sudah').length;
 function tData() {
   const n = DATA.length;
@@ -409,10 +484,10 @@ async function tReset() {
   const r = await api('resets').catch(e => (toast(e.message, 1), {data: []}));
   t.innerHTML = r.data.length ? `<div class="list">${r.data.map(x => `<div class="card" style="margin:0"><b>${esc(x.nama)}</b><div class="hint">${esc(x.username)} · ${tgl(x.waktu)}</div><div style="margin-top:6px">WA: <b>+${esc(x.wa)}</b></div>
     <div class="hint">1) Chat siswa untuk memastikan benar pemilik nomor. 2) Setujui untuk membuat kata sandi sementara.</div>
-    <div class="row2" style="margin-top:12px"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${esc(x.wa)}?text=${encodeURIComponent('Halo ' + x.nama + ', ini staff SMDS Yonasindo. Benar Anda meminta reset kata sandi?')}">Verifikasi via WA</a>
+    <div class="row2" style="margin-top:12px"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${esc(x.wa)}?text=${encodeURIComponent('Halo ' + x.nama + ', ini staff SMDTS Yonasindo. Benar Anda meminta reset kata sandi?')}">Verifikasi via WA</a>
     <button class="btn sm" data-id="${esc(x.id)}">Setujui reset</button></div></div>`).join('')}</div>` : '<div class="empty">Tidak ada permintaan reset yang menunggu.</div>';
   t.querySelectorAll('button[data-id]').forEach(b => b.onclick = () => { if (!confirm('Buat kata sandi sementara? Pastikan identitas siswa sudah diverifikasi lewat WhatsApp.')) return;
-    run(b, async () => { const r = await api('doReset', {id: b.dataset.id}); const msg = `Halo ${r.nama}, kata sandi sementara SMDS Anda: ${r.pw}\nSilakan masuk dan segera hubungi staff jika ada kendala.`;
+    run(b, async () => { const r = await api('doReset', {id: b.dataset.id}); const msg = `Halo ${r.nama}, kata sandi sementara SMDTS Anda: ${r.pw}\nSilakan masuk dan segera hubungi staff jika ada kendala.`;
       modal(`<h2>Kata sandi sementara</h2><p style="font-size:30px;font-weight:800;letter-spacing:2px;margin:12px 0;font-family:'Bricolage Grotesque'">${esc(r.pw)}</p><div class="hint">Kirim ke siswa lewat WhatsApp. Kode ini tidak ditampilkan lagi setelah jendela ditutup.</div>
       <div class="row2" style="margin-top:16px"><a class="btn amber" target="_blank" rel="noopener" href="https://wa.me/${esc(r.wa)}?text=${encodeURIComponent(msg)}">Kirim via WA</a><button class="btn ghost" onclick="closeM();refresh()">Selesai</button></div>`); }); });
 }
