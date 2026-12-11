@@ -33,15 +33,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1 span{display:block;font-size:.34em;font-weight:600;letter-spacing:.5px;color:var(--lime);margin-top:6px}
 .hero p{color:#bfe0cb;max-width:420px;margin:12px auto 0}
 .items{display:flex;gap:12px;justify-content:center;margin-top:24px;perspective:700px}
-.it{width:92px;padding:14px 8px 10px;border-radius:16px;background:linear-gradient(160deg,#ffffff22,#ffffff0a);border:1px solid #ffffff30;backdrop-filter:blur(6px);display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:700;animation:flo 5s ease-in-out infinite;transform-style:preserve-3d}
+.it{flex:1;max-width:104px;min-width:0;padding:14px 4px 10px;border-radius:16px;background:linear-gradient(160deg,#ffffff22,#ffffff0a);border:1px solid #ffffff30;backdrop-filter:blur(6px);display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:700;animation:flo 5s ease-in-out infinite;transform-style:preserve-3d}
 .it:nth-child(2){animation-delay:-1.6s}.it:nth-child(3){animation-delay:-3.2s}
-.it svg{width:38px;height:38px;stroke:var(--lime);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.it svg{width:34px;height:34px;stroke:var(--lime);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @keyframes flo{0%,100%{transform:translateY(0) rotateY(-14deg) rotateX(4deg)}50%{transform:translateY(-12px) rotateY(14deg) rotateX(-4deg)}}
 .box{background:var(--card);border-radius:22px;padding:24px 22px 22px;max-width:430px;width:100%;margin:0 auto;box-shadow:0 30px 60px -20px #000b;border-top:6px solid var(--lime);transition:transform .15s}
 .tabs{display:flex;background:var(--mist);border-radius:12px;padding:4px;margin-bottom:16px}
 .tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font-weight:700;color:var(--mut);cursor:pointer}
 .tabs button.on{background:var(--indigo);color:#fff}
-@media(min-width:900px){#auth{grid-template-columns:1fr 430px;gap:70px;padding:40px 8vw}.hero{text-align:left}.hero p{margin-left:0}.items{justify-content:flex-start}.it{width:104px}.ring:nth-child(1){margin-left:-480px}}
+@media(min-width:900px){#auth{grid-template-columns:1fr 430px;gap:70px;padding:40px 8vw}.hero{text-align:left}.hero p{margin-left:0}.items{justify-content:flex-start}.it{max-width:112px}.ring:nth-child(1){margin-left:-480px}}
 .foot{grid-column:1/-1;position:relative;z-index:1;text-align:center;font-size:12.5px;color:#a9cdb7;margin-top:6px}.foot b{color:#fff}
 .foot.in{grid-column:auto;color:var(--mut);margin-top:26px}.foot.in b{color:var(--ink)}
 /* ---------- FORM ---------- */
@@ -159,6 +159,23 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
 .rph{display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--indigo);padding-bottom:10px;margin-bottom:12px}.rph img{height:54px}
 @media(max-width:899px){#nav{overflow-x:auto}#nav button{flex:1 0 auto;min-width:70px}}
 @media print{header,#nav,.noprint,.foot,#ld,#toast{display:none!important}body{background:#fff}.shell{display:block!important;max-width:none!important}main{padding:0!important}.card{border:0!important;padding:0!important}@page{margin:14mm}}
+
+/* ---------- v6: sidebar desktop, stok warna ---------- */
+#hb{display:none}
+.sk.ok{border-color:var(--ok);background:#e6f6ec}.mbar i{background:var(--ok)}.mbar i.lo{background:var(--red)}
+.mt{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.mt:last-child{border:0}.mt>div{flex:1;min-width:0}
+@media(max-width:420px){.it{font-size:10.5px}}
+@media(min-width:900px){
+#hb{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid #ffffff30;background:none;color:#fff;cursor:pointer}
+.shell{display:block;max-width:none;margin:0;padding-left:252px;transition:padding .25s}
+#app.nav-off .shell{padding-left:0}
+#nav{position:fixed;left:0;top:58px;bottom:0;width:240px;margin:0;border:0;border-right:1px solid #ffffff14;border-radius:0;background:var(--ink);padding:16px 12px;gap:4px;overflow:auto;z-index:4;transition:transform .25s}
+#app.nav-off #nav{transform:translateX(-100%)}
+#nav button{color:#b9d9c5;font-size:14.5px;padding:12px 14px;border-radius:12px;gap:12px;width:100%;text-align:left}
+#nav button:hover{background:#ffffff14;color:#fff}#nav button.on{background:var(--lime);color:var(--ink)}
+#nav em{right:12px;left:auto;top:12px}
+main{max-width:1040px}
+}
 </style>
 </head>
 <body>
@@ -171,9 +188,10 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
     <h1>SMDTS<span>Sistem Manajemen Digital Terpadu Siswa</span></h1>
     <p>Kelola seragam, buku, stok, dan laporan distribusi siswa LPK Yonasindo dalam satu aplikasi.</p>
     <div class="items">
-      <div class="it"><svg viewBox="0 0 48 48"><path d="M16 8l-10 7 5 7 5-3v22h16V19l5 3 5-7-10-7c-1 4-4 6-8 6s-7-2-8-6z"/></svg>Kaos</div>
-      <div class="it"><svg viewBox="0 0 48 48"><path d="M17 7l-11 8v22l8 3V19M31 7l11 8v22l-8 3V19M17 7c1 4 4 6 7 6s6-2 7-6M24 13v28M14 19l10-6 10 6"/></svg>Jaket</div>
-      <div class="it"><svg viewBox="0 0 48 48"><path d="M10 8h24a4 4 0 014 4v28H14a4 4 0 01-4-4zM10 36a4 4 0 014-4h24M18 16h12"/></svg>Buku</div>
+      <div class="it"><svg viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/></svg>Manajemen</div>
+      <div class="it"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 21h8M12 16v5"/></svg>Digital</div>
+      <div class="it"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg>Terpadu</div>
+      <div class="it"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Siswa</div>
     </div>
   </div>
   <div class="box" id="box">
@@ -189,7 +207,7 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
 
     <form id="fDaftar" class="hide">
       <label>Nama lengkap</label><input name="nama" required>
-      <label>Asal LPK</label><input name="lpk" required placeholder="Contoh: LPK Sakura Jaya">
+      <label>Asal LPK</label><input name="lpk" required>
       <label>Nomor WhatsApp</label><input name="wa" type="tel" inputmode="tel" required placeholder="08xxxxxxxxxx">
       <div class="hint">Dipakai untuk verifikasi jika lupa kata sandi.</div>
       <div class="row2"><div><label>Username</label><input name="username" required autocomplete="off"></div>
@@ -213,7 +231,7 @@ main{max-width:980px;margin:0 auto;padding:18px 14px calc(84px + env(safe-area-i
 
 <!-- ============ APP ============ -->
 <section id="app" class="hide">
-  <header><img class="logo" src="" alt="Logo Yonasindo"><div><b id="hName"></b><small id="hRole"></small></div><button class="btn sm ghost" style="color:#fff;border-color:#ffffff40" id="out">Keluar</button></header>
+  <header><button id="hb" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><img class="logo" src="" alt="Logo Yonasindo"><div><b id="hName"></b><small id="hRole"></small></div><button class="btn sm ghost" style="color:#fff;border-color:#ffffff40" id="out">Keluar</button></header>
   <div class="shell"><nav id="nav"></nav><main id="main"><div id="tab"></div></main></div>
   <div class="foot in" style="padding:0 14px 90px">SMDTS ini dibuat oleh <b>IT Yonasindo</b>.</div>
 </section>
@@ -269,21 +287,24 @@ let tk; addEventListener('pointermove', e => { if (innerWidth < 900 || tk) retur
 
 function logout() { clearInterval(chatT); S = {}; localStorage.removeItem('smds'); $('#app').classList.add('hide'); $('#auth').classList.remove('hide'); }
 $('#out').onclick = logout;
+$('#app').classList.toggle('nav-off', localStorage.navOff == '1');
+$('#hb').onclick = () => { const c = $('#app').classList.toggle('nav-off'); localStorage.navOff = c ? 1 : 0; };
 
 
 const ICO = {home:'M3 11l9-8 9 8M5 10v10h14V10',box:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',chat:'M4 5h16v11H9l-5 4z',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',key:'M14 10a5 5 0 11-3 4.5L3 21v-3h3v-3h3l2-2',users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 4a3.5 3.5 0 010 7M18 15c2.5.5 4 2.3 4 5'};
-const MENU = {siswa: [['home','Beranda','home'],['seragam','Seragam','box'],['nilai','Penilaian','star'],['chat','Chat','chat'],['akun','Akun','user']], staff: [['dash','Dashboard','chart'],['data','Siswa','list'],['stok','Stok','box'],['laporan','Laporan','doc'],['chat','Chat','chat'],['nilai','Nilai','star'],['reset','Reset','key']]};
-MENU.admin = [...MENU.staff, ['users','Pengguna','users']];
+const MENU = {siswa: [['home','Beranda','home'],['seragam','Seragam','box'],['materi','Materi','book'],['nilai','Penilaian','star'],['chat','Chat','chat'],['akun','Akun','user']], staff: [['dash','Dashboard','chart'],['data','Siswa','list'],['stok','Stok','box'],['laporan','Laporan','doc'],['materi','Materi','book'],['chat','Chat','chat'],['nilai','Nilai','star'],['reset','Reset','key']]};
+MENU.admin = [...MENU.staff.map(m => m[0] == 'materi' ? ['materi','Bank Materi','book'] : m), ['users','Pengguna','users']];
+ICO.book = 'M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12';
 ICO.chart = 'M4 20V10M10 20V4M16 20v-7M22 20H2'; ICO.doc = 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6';
 const ASP = [['pengajar','Pengajar'],['fasilitas','Fasilitas & kelas'],['pelayanan','Pelayanan staff'],['materi','Materi & buku'],['seragam','Seragam & jaket']];
 const stars = v => '★'.repeat(Math.round(v)) + '☆'.repeat(5 - Math.round(v));
 let CUR = '', ME = {}, MYR = null, DATA = [], RESET = 0, Q = '', chatT = null;
-const PG = {dash: pDash, stok: pStok, laporan: pLaporan, home: pHome, seragam: pSeragam, nilai: () => S.role == 'siswa' ? nilaiSiswa() : nilaiStaff(), chat: pChat, akun: pAkun, data: tData, reset: tReset, users: tUsers};
+const PG = {materi: pMateri, dash: pDash, stok: pStok, laporan: pLaporan, home: pHome, seragam: pSeragam, nilai: () => S.role == 'siswa' ? nilaiSiswa() : nilaiStaff(), chat: pChat, akun: pAkun, data: tData, reset: tReset, users: tUsers};
 
 function enhancePw(r = document) { r.querySelectorAll('input[type=password]').forEach(i => { if (i.parentNode.classList.contains('pw')) return; const w = document.createElement('span'); w.className = 'pw'; i.before(w); w.append(i); const b = document.createElement('button'); b.type = 'button'; b.className = 'eye'; b.textContent = 'Lihat'; b.onclick = () => { const h = i.type == 'password'; i.type = h ? 'text' : 'password'; b.textContent = h ? 'Sembunyi' : 'Lihat'; }; w.append(b); }); }
 enhancePw();
 
-async function loadMe() { const r = await api('me'); ME = r.data; MYR = r.rate; STK = Object.fromEntries((r.stok || []).map(x => [x.k + '|' + x.u, x.n])); }
+async function loadMe() { const r = await api('me'); ME = r.data; MYR = r.rate; STK = Object.fromEntries((r.stok || []).map(x => [x.k + '|' + x.u, x.n])); PROF = r.prof || {}; }
 async function loadList() { const r = await api('list'); DATA = r.data; RESET = r.reset; }
 async function refresh() { try { S.role == 'siswa' ? await loadMe() : await loadList(); go(CUR); } catch (e) { toast(e.message, 1); } }
 async function start() {
@@ -298,7 +319,7 @@ function go(p) {
   $('#nav').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.p));
   $('#main').innerHTML = '<div id="tab"></div>'; scrollTo(0, 0); PG[p]();
 }
-let STK = {};
+let STK = {}, PROF = {};
 const av = (k, u) => (STK[k + '|' + u] || 0) > 0;
 const selS = (k, ph) => { const o = UK.filter(u => av(k, u)); return o.length ? `<option value="">${ph}</option>` + o.map(u => `<option>${u}</option>`).join('') : '<option value="">Stok sedang habis, hubungi staff</option>'; };
 const TK = {mn1: 'tglMn1', kamus: 'tglKamus', anki: 'tglAnki', kaiwa: 'tglKaiwa'};
@@ -348,9 +369,16 @@ async function nilaiStaff() {
 }
 function pAkun() {
   $('#tab').innerHTML = `<div class="card"><h2>Akun saya</h2>${kv('Nama', esc(S.nama))}${kv('Username', esc(S.username))}</div>
+  <form class="card" id="fPr"><h2>Profil saya</h2><div class="hint">Lengkapi data diri Anda. Bisa diperbarui kapan saja.</div>
+  <label>Nomor siswa</label><input name="noSiswa" maxlength="30" value="${esc(PROF.noSiswa)}">
+  <label>Tanggal lahir</label><input type="date" name="tglLahir" value="${esc(PROF.tglLahir)}">
+  <label>Alamat</label><textarea name="alamat" maxlength="250">${esc(PROF.alamat)}</textarea>
+  <label>Nama kontak darurat (hubungan)</label><input name="namaDarurat" maxlength="60" value="${esc(PROF.namaDarurat)}">
+  <label>Nomor darurat yang bisa dihubungi</label><input name="darurat" type="tel" inputmode="tel" value="${esc(PROF.darurat)}"><button class="btn full">Simpan profil</button></form>
   <form class="card" id="fP"><h2>Ubah kata sandi</h2><label>Kata sandi lama</label><input type="password" name="old" required autocomplete="current-password">
   <label>Kata sandi baru</label><input type="password" name="pw" minlength="6" required autocomplete="new-password"><label>Ulangi kata sandi baru</label><input type="password" name="pw2" minlength="6" required autocomplete="new-password"><button class="btn full">Simpan kata sandi</button></form>`;
   enhancePw($('#tab'));
+  $('#fPr').onsubmit = e => { e.preventDefault(); const f = e.target; run(f.querySelector('.btn'), async () => { PROF = (await api('saveProfile', fd(f))).prof; toast('Profil tersimpan'); }); };
   $('#fP').onsubmit = e => { e.preventDefault(); const f = e.target, v = fd(f); if (v.pw != v.pw2) return toast('Kata sandi baru tidak sama', 1); run(f.querySelector('.btn'), async () => { await api('changePass', {old: v.old, pw: v.pw}); f.reset(); toast('Kata sandi diubah'); }); };
 }
 
@@ -403,7 +431,7 @@ function evs() {
   return e.sort((a, b) => a.t < b.t ? -1 : 1);
 }
 const COL = {kaos: '#1e7a4c', buku: '#f4c542', jaket: '#9be564'};
-const mini = a => { const mx = Math.max(1, ...a.map(x => x.n)); return `<div class="mb">${a.map(x => `<div class="mc"><b class="${x.n < 5 ? 'lo' : ''}">${x.n}</b><div class="mbar"><i class="${x.n < 5 ? 'lo' : ''}" style="height:${x.n / mx * 100}%"></i></div>${esc(x.u)}</div>`).join('')}</div>`; };
+const mini = a => { const mx = Math.max(1, ...a.map(x => x.n)); return `<div class="mb">${a.map(x => `<div class="mc"><b class="${x.n < 1 ? 'lo' : ''}">${x.n}</b><div class="mbar"><i class="${x.n < 1 ? 'lo' : ''}" style="height:${x.n / mx * 100}%"></i></div>${esc(x.u)}</div>`).join('')}</div>`; };
 async function pDash() {
   const st = (await api('stok').catch(() => ({data: []}))).data, ev = evs(), n = DATA.length;
   const lengkap = DATA.filter(d => d.ukKaos && bukuN(d) == 4).length, pct = n ? Math.round(lengkap / n * 100) : 0;
@@ -412,37 +440,52 @@ async function pDash() {
   const mx = Math.max(1, ...cnt.map(c => c.kaos + c.buku + c.jaket));
   const lp = {}; DATA.forEach(d => lp[d.lpk] = (lp[d.lpk] || 0) + 1);
   const top = Object.entries(lp).sort((a, b) => b[1] - a[1]).slice(0, 5), tm = top.length ? top[0][1] : 1;
-  const low = st.filter(x => x.n < 5).length, g = k => st.filter(x => x.k == k);
+  const low = st.filter(x => x.n < 1).length, g = k => st.filter(x => x.k == k);
   $('#tab').innerHTML = `<div class="card"><h2>Dashboard</h2><div class="hint">Ringkasan distribusi seragam dan buku · ${tgl(new Date())}</div></div>
-  <div class="stats"><div class="stat"><b>${n}</b><span>Total siswa</span></div><div class="stat"><b>${DATA.filter(d => d.ukKaos).length}</b><span>Kaos tercatat</span></div><div class="stat"><b>${DATA.filter(d => d.jadwal).length}</b><span>Sudah berjadwal terbang</span></div><div class="stat" style="border-color:${low ? 'var(--red)' : 'var(--ok)'}"><b>${low}</b><span>Item stok menipis</span></div></div>
+  <div class="stats"><div class="stat"><b>${n}</b><span>Total siswa</span></div><div class="stat"><b>${DATA.filter(d => d.ukKaos).length}</b><span>Kaos tercatat</span></div><div class="stat"><b>${DATA.filter(d => d.jadwal).length}</b><span>Sudah berjadwal terbang</span></div><div class="stat" style="border-color:${low ? 'var(--red)' : 'var(--ok)'}"><b>${low}</b><span>Item stok kosong</span></div></div>
   <div class="g2">
   <div class="card"><h2>Kelengkapan siswa</h2><div class="hint">Kaos terisi dan 4 buku diterima</div><div style="display:flex;gap:18px;align-items:center;margin-top:12px"><div class="donut" data-p="${pct}%" style="background:conic-gradient(var(--indigo) 0 ${pct}%,var(--mist) ${pct}% 100%)"></div><div><b style="font-size:22px">${lengkap}</b> dari ${n} siswa<div class="hint">${n - lengkap} siswa masih ada yang belum lengkap</div></div></div></div>
   <div class="card"><h2>Distribusi 6 bulan terakhir</h2><div class="cb">${cnt.map(c => { const t = c.kaos + c.buku + c.jaket; return `<div>${t || ''}<div class="stk" style="height:${t / mx * 100}%"><i style="flex:${c.jaket};background:${COL.jaket}"></i><i style="flex:${c.buku};background:${COL.buku}"></i><i style="flex:${c.kaos};background:${COL.kaos}"></i></div>${bulan(c.m).split(' ')[0].slice(0, 3)}</div>`; }).join('')}</div>
   <div class="lg"><span><i style="background:${COL.kaos}"></i>Kaos</span><span><i style="background:${COL.buku}"></i>Buku</span><span><i style="background:${COL.jaket}"></i>Jaket</span></div></div>
   <div class="card"><h2>Stok kaos</h2>${mini(g('kaos'))}</div><div class="card"><h2>Stok jaket</h2>${mini(g('jaket'))}</div>
-  <div class="card"><h2>Stok buku</h2>${mini(g('buku'))}<div class="hint" style="margin-top:8px">Angka merah berarti stok kurang dari 5.</div></div>
+  <div class="card"><h2>Stok buku</h2>${mini(g('buku'))}<div class="hint" style="margin-top:8px">Merah berarti stok kosong, hijau berarti masih tersedia.</div></div>
   <div class="card"><h2>Siswa per LPK</h2>${top.length ? top.map(x => `<div class="hb"><div><span>${esc(x[0])}</span><b>${x[1]}</b></div><div class="bar"><i style="width:${x[1] / tm * 100}%"></i></div></div>`).join('') : '<div class="empty">Belum ada data.</div>'}</div></div>`;
 }
 async function pStok() {
   const st = (await api('stok')).data, G = [['kaos', 'Kaos'], ['jaket', 'Jaket'], ['buku', 'Buku']];
-  $('#tab').innerHTML = `<form id="fS">${G.map(g => { const a = st.filter(x => x.k == g[0]); return `<div class="card"><h2>${g[1]}</h2><div class="hint">Total tersedia: <b>${a.reduce((s, x) => s + x.n, 0)}</b></div><div class="sgrid">${a.map(x => `<label class="sk ${x.n < 5 ? 'lo' : ''}"><span>${esc(x.u)}</span><input type="number" min="0" inputmode="numeric" value="${x.n}" data-k="${x.k}|${esc(x.u)}" data-o="${x.n}"></label>`).join('')}</div></div>`; }).join('')}
+  $('#tab').innerHTML = `<form id="fS">${G.map(g => { const a = st.filter(x => x.k == g[0]); return `<div class="card"><h2>${g[1]}</h2><div class="hint">Total tersedia: <b>${a.reduce((s, x) => s + x.n, 0)}</b></div><div class="sgrid">${a.map(x => `<label class="sk ${x.n > 0 ? 'ok' : 'lo'}"><span>${esc(x.u)}</span><input type="number" min="0" inputmode="numeric" value="${x.n}" data-k="${x.k}|${esc(x.u)}" data-o="${x.n}"></label>`).join('')}</div></div>`; }).join('')}
   <div class="hint">Isi sesuai stok fisik lalu simpan. Stok berkurang otomatis saat siswa memilih ukuran atau buku, dan siswa hanya bisa memilih yang stoknya ada.</div><button class="btn full">Simpan stok</button></form>`;
+  $('#fS').oninput = e => { const l = e.target.closest('.sk'); if (l) { const v = +e.target.value > 0; l.classList.toggle('ok', v); l.classList.toggle('lo', !v); } };
   $('#fS').onsubmit = e => { e.preventDefault(); const it = [...e.target.querySelectorAll('input')].filter(i => i.value !== '' && +i.value != +i.dataset.o).map(i => ({k: i.dataset.k, d: +i.value - +i.dataset.o}));
     if (!it.length) return toast('Tidak ada perubahan'); run(e.target.querySelector('.btn'), async () => { await api('saveStok', {items: it}); toast('Stok disimpan'); pStok(); }); };
 }
 let LM = '';
 function pLaporan() {
   const cur = ymd(new Date()).slice(0, 7); LM = LM || cur;
-  $('#tab').innerHTML = `<div class="card noprint"><h2>Laporan distribusi bulanan</h2><div class="row2"><div><label>Bulan</label><input type="month" id="mo" value="${LM}"></div><div style="align-self:end"><button class="btn full" id="pr" style="margin-top:0">Cetak / Simpan PDF</button></div></div><div class="hint">Pada jendela cetak, pilih "Save as PDF" sebagai printer.</div></div><div class="card" id="rp"></div>`;
+  $('#tab').innerHTML = `<div class="card noprint"><h2>Laporan distribusi bulanan</h2><div class="row2"><div><label>Bulan</label><input type="month" id="mo" value="${LM == 'all' ? '' : LM}"></div><div><label>Cari nama siswa</label><input id="qn" placeholder="Ketik nama…"></div></div><button class="btn full" id="pr">Cetak / Simpan PDF</button><div class="hint">Kosongkan bulan untuk melihat semua periode. Di jendela cetak, pilih "Save as PDF".</div></div><div class="card" id="rp"></div>`;
   const draw = () => {
-    const m = $('#mo').value || cur; LM = m; const e = evs().filter(x => MON(x.t) == m), c = k => e.filter(x => x.i.startsWith(k)).length;
-    $('#rp').innerHTML = `<div class="rph"><img src="${LOGO}" alt=""><div><h2 style="margin:0">Laporan Distribusi Seragam dan Buku</h2><div>LPK Yonasindo · Periode ${bulan(m)}</div></div></div>
+    const m = $('#mo').value; LM = m || 'all'; const qn = $('#qn').value.trim().toLowerCase(), e = evs().filter(x => (!m || MON(x.t) == m) && x.n.toLowerCase().includes(qn)), c = k => e.filter(x => x.i.startsWith(k)).length;
+    $('#rp').innerHTML = `<div class="rph"><img src="${LOGO}" alt=""><div><h2 style="margin:0">Laporan Distribusi Seragam dan Buku</h2><div>LPK Yonasindo · Periode ${m ? bulan(m) : 'semua bulan'}${qn ? ' · Nama: ' + esc(qn) : ''}</div></div></div>
     <div class="stats"><div class="stat"><b>${c('Kaos')}</b><span>Kaos</span></div><div class="stat"><b>${c('Jaket')}</b><span>Jaket</span></div><div class="stat"><b>${c('Buku')}</b><span>Buku (semua judul)</span></div><div class="stat"><b>${e.length}</b><span>Total distribusi</span></div></div>
     <div style="font-size:13px;margin-bottom:8px">${BK.map(b => `${b[1]}: <b>${c('Buku ' + b[1])}</b>`).join(' · ')}</div>
     <div style="overflow-x:auto"><table class="tb"><tr><th>No</th><th>Tanggal</th><th>Nama siswa</th><th>Asal LPK</th><th>Barang</th></tr>${e.length ? e.map((x, i) => `<tr><td>${i + 1}</td><td>${tgl(x.t)}</td><td>${esc(x.n)}</td><td>${esc(x.l)}</td><td>${esc(x.i)}</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--mut)">Tidak ada distribusi pada bulan ini.</td></tr>'}</table></div>
     <div class="hint" style="margin-top:14px">Dicetak ${tgl(new Date())} oleh ${esc(S.nama)} (${ROLE[S.role]}) · SMDTS LPK Yonasindo</div>`;
   };
-  $('#mo').onchange = draw; $('#pr').onclick = () => print(); draw();
+  $('#mo').onchange = draw; $('#qn').oninput = draw; $('#pr').onclick = () => print(); draw();
+}
+
+/* ---------- BANK MATERI ---------- */
+const dlu = u => { const m = /drive\.google\.com/.test(u) && (String(u).match(/\/file\/d\/([^/?#]+)/) || String(u).match(/[?&]id=([^&]+)/)); return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : u; };
+async function pMateri() {
+  const adm = S.role == 'admin', a = (await api('materi')).data.slice().reverse();
+  $('#tab').innerHTML = (adm ? `<form class="card" id="fM"><h2>Bank materi</h2><div class="hint">Unggah file ke Google Drive, atur "Anyone with the link", lalu tempel link-nya di sini.</div>
+    <label>Judul materi</label><input name="judul" maxlength="100" required><div class="row2"><div><label>Kategori</label><select name="kategori">${['MN1', 'KAMUS', 'ANKI', 'KAIWA', 'Lainnya'].map(k => `<option>${k}</option>`).join('')}</select></div><div><label>Link unduhan</label><input name="link" type="url" required></div></div>
+    <label>Keterangan (opsional)</label><input name="ket" maxlength="150"><button class="btn full">Tambah materi</button></form>` : `<div class="card"><h2>Materi belajar</h2><div class="hint">Unduh materi belajar dari LPK Yonasindo.</div></div>`)
+    + `<div class="card">${a.length ? a.map(m => `<div class="mt"><div><b>${esc(m.judul)}</b> <span class="pill">${esc(m.kategori)}</span><div class="hint">${esc(m.ket)}${m.ket ? ' · ' : ''}${tgl(m.tanggal)}</div></div><a class="btn sm amber" target="_blank" rel="noopener" href="${esc(dlu(m.link))}">Unduh</a>${adm ? `<button class="btn red sm" data-d="${esc(m.id)}">Hapus</button>` : ''}</div>`).join('') : '<div class="empty">Belum ada materi.</div>'}</div>`;
+  if (adm) {
+    $('#fM').onsubmit = e => { e.preventDefault(); const f = e.target; run(f.querySelector('.btn'), async () => { await api('addMateri', fd(f)); toast('Materi ditambahkan'); pMateri(); }); };
+    $('#tab').querySelectorAll('[data-d]').forEach(b => b.onclick = () => { if (confirm('Hapus materi ini?')) run(b, async () => { await api('delMateri', {id: b.dataset.d}); pMateri(); }); });
+  }
 }
 const bukuN = d => BK.filter(b => d[b[0]] == 'Sudah').length;
 function tData() {
@@ -467,6 +510,7 @@ function modal(html) { $('#modalRoot').innerHTML = `<div class="modal"><div>${ht
 const closeM = () => $('#modalRoot').innerHTML = '';
 function editRow(d) {
   modal(`<form id="fE"><h2>${esc(d.nama)}</h2><div class="hint">${esc(d.lpk)} · ${esc(d.username)}</div>
+    <div style="margin:10px 0;font-size:13px;background:var(--mist);border-radius:10px;padding:4px 12px">${kv('No. siswa', esc(d.noSiswa || '-'))}${kv('Tgl lahir', d.tglLahir ? tgl(d.tglLahir) : '-')}${kv('Alamat', esc(d.alamat || '-'))}${kv('WhatsApp', d.wa ? `<a href="https://wa.me/${esc(d.wa)}" target="_blank" rel="noopener">+${esc(d.wa)}</a>` : '-')}${kv('Kontak darurat', esc(((d.namaDarurat || '') + ' ' + (d.darurat ? '+' + d.darurat : '')).trim() || '-'))}</div>
     <label>Ukuran kaos</label><select name="ukKaos">${sel(d.ukKaos, 'Belum diisi')}</select>
     <label>Buku</label><div class="chk">${BK.map(b => `<label><input type="checkbox" name="${b[0]}" ${d[b[0]] == 'Sudah' ? 'checked' : ''}>${b[1]}</label>`).join('')}</div>
     <div class="hint" style="margin-top:10px">Tanggal tercatat otomatis: ${[['Kaos', d.tglKaos], ...BK.map(b => [b[1], d[TK[b[0]]]]), ['Jaket', d.tglJaket]].filter(x => x[1]).map(x => x[0] + ' ' + tgl(x[1])).join(' · ') || 'belum ada'}</div>
